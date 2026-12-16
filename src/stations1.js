@@ -27,7 +27,7 @@ Schreibung der -ing-Form: make → mak<b>ing</b> · sit → si<b>tting</b> · tr
 
 const STATIONS=[
 /* ===================== 1 ===================== */
-{id:'s1',n:1,e:'🏞️',t:'Welcome to Cody',sub:'Reading',col:'#c4532f',short:'Cody',steps:[
+{id:'s1',n:1,e:'🏞️',t:'Welcome to Cody',sub:'Reading',col:'#B4532A',short:'Cody',steps:[
  {type:'story',title:'Arrival',scene:{e:'✈️ 🚙',t:'<b>Wednesday, November 23.</b> Tomorrow is Thanksgiving.'},lines:[
   {who:'nar',t:'You are spending a few months in New York as an exchange student from Germany. Your friends Nick and Laura have invited you to celebrate Thanksgiving with their Aunt Jane and Uncle Joe in Wyoming.'},
   {who:'laura',t:'We’re finally here! Look – that sign says <b>Welcome to Cody</b>!'},
@@ -68,7 +68,7 @@ const STATIONS=[
   {who:'nar',t:'Later that evening, Laura sits down with her diary …'}]}
 ]},
 /* ===================== 2 ===================== */
-{id:'s2',n:2,e:'📔',t:'Laura’s Diary',sub:'Grammar',col:'#7b5aa6',short:'Laura’s Diary',unlockNote:'🎮 <b>Bonus:</b> The <b>Grammar Rodeo</b> is now open in the Games section!',steps:[
+{id:'s2',n:2,e:'📔',t:'Laura’s Diary',sub:'Grammar',col:'#6B4E7A',short:'Laura’s Diary',unlockNote:'🎮 <b>Bonus:</b> The <b>Grammar Rodeo</b> is now open in the Games section!',steps:[
  {type:'story',title:'Dear Diary',lines:[
   {who:'laura',t:'I always keep a diary when I travel. Do you want to read today’s entry, {name}?'},
   {who:'you',t:'Sure! If you don’t mind …'},
@@ -114,7 +114,7 @@ const STATIONS=[
   {who:'joe',t:'That’s right. Tomorrow I’ll show you my map room, Nick. It might help you with your project.'}]}
 ]},
 /* ===================== 3 ===================== */
-{id:'s3',n:3,e:'🗺️',t:'Uncle Joe’s Map Room',sub:'Maps & speaking',col:'#e3a338',short:'Map Room',steps:[
+{id:'s3',n:3,e:'🗺️',t:'Uncle Joe’s Map Room',sub:'Maps & speaking',col:'#B97E22',short:'Map Room',steps:[
  {type:'story',title:'The map room',lines:[
   {who:'joe',t:'So, Nick, you’re working on a project for <b>National Native American [[Heritage|heritage]] Month</b>? Then have a look at these three maps.'},
   {who:'nick',t:'They all show Native American [[territory|territory]] – but at different times.'},
@@ -138,7 +138,7 @@ const STATIONS=[
   {who:'laura',t:'And Nick’s teacher sent a video about the first Europeans in America. Let’s watch it!'}]}
 ]},
 /* ===================== 4 ===================== */
-{id:'s4',n:4,e:'⏳',t:'The History Wall',sub:'Video, reading & timeline',col:'#3567a8',short:'History Wall',steps:[
+{id:'s4',n:4,e:'⏳',t:'The History Wall',sub:'Video, reading & timeline',col:'#355C7D',short:'History Wall',steps:[
  {type:'story',title:'The history wall',lines:[
   {who:'nick',t:'Uncle Joe, your hallway looks like a museum!'},
   {who:'joe',t:'That’s my history wall. But the event cards fell down when I was cleaning. Can you put them back in the right places?'},

@@ -27,7 +27,7 @@ const LAURA_MODEL=`<div class="ann">
 
 STATIONS.push(
 /* ===================== 5 ===================== */
-{id:'s5',n:5,e:'🏔️',t:'Wind River',sub:'Video & partner work',col:'#5f8a55',short:'Wind River',steps:[
+{id:'s5',n:5,e:'🏔️',t:'Wind River',sub:'Video & partner work',col:'#2C5A3F',short:'Wind River',steps:[
  {type:'story',title:'On the road again',scene:{e:'🚙 🏔️',t:'Friday morning. A 90-minute drive through snowy hills.'},lines:[
   {who:'joe',t:'The Wind River Reservation is home to two nations: the <b>Eastern Shoshone</b> and the <b>Northern Arapaho</b>.'},
   {who:'nick',t:'How do people there feel about their situation today?'},
@@ -69,7 +69,7 @@ STATIONS.push(
   {who:'jane',t:'Welcome back! Oh, {name} – your phone has been buzzing all afternoon!'}]}
 ]},
 /* ===================== 6 ===================== */
-{id:'s6',n:6,e:'✉️',t:'Email Home',sub:'Short email',col:'#1f7a80',short:'Email Home',steps:[
+{id:'s6',n:6,e:'✉️',t:'Email Home',sub:'Short email',col:'#22636A',short:'Email Home',steps:[
  {type:'story',title:'A message from home',lines:[
   {who:'phone',from:'📱 Lena (your best friend in Germany)',msgs:['Heyyy! How’s America?? 🇺🇸','You haven’t written for days!!! 😤','Send me an email and tell me EVERYTHING! 😍']},
   {who:'laura',t:'You should write back. A short email is enough – Lena will be happy!'}],
@@ -94,7 +94,7 @@ STATIONS.push(
   {who:'nick',t:'Hey {name}, look at this – I found two blog entries about Thanksgiving. Two teenagers with very different opinions!'}]}
 ]},
 /* ===================== 7 ===================== */
-{id:'s7',n:7,e:'🦃',t:'Two Views on Thanksgiving',sub:'Reading & partner work',col:'#a2401f',short:'Two Views',steps:[
+{id:'s7',n:7,e:'🦃',t:'Two Views on Thanksgiving',sub:'Reading & partner work',col:'#8C3B2A',short:'Two Views',steps:[
  {type:'story',title:'Thanksgiving Day',scene:{e:'🦃 🥧 🍂',t:'Thursday. The house smells of turkey and pumpkin pie.'},lines:[
   {who:'nick',t:'For my project I wanted to know how Native Americans feel about Thanksgiving. I found two blog entries.'},
   {who:'laura',t:'Let’s split them up: one of you reads the first one, the other one reads the second. Then you tell each other.'},
@@ -123,7 +123,7 @@ STATIONS.push(
   {who:'you',t:'Sure! Let’s go to the blog workshop!'}]}
 ]},
 /* ===================== 8 ===================== */
-{id:'s8',n:8,e:'✍️',t:'The Blog Workshop',sub:'Writing a blog entry',col:'#c99a1c',short:'Blog Workshop',steps:[
+{id:'s8',n:8,e:'✍️',t:'The Blog Workshop',sub:'Writing a blog entry',col:'#9A7424',short:'Blog Workshop',steps:[
  {type:'story',title:'The pinboard',lines:[
   {who:'nick',t:'Our history teacher has made a digital pinboard for National Native American Heritage Month. Every week, we post blog entries on a new topic.'},
   {who:'nick',t:'This week’s topic is: <b>“Celebrate Thanksgiving?”</b> 😬'},

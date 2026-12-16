@@ -61,9 +61,11 @@ function addMiles(n,label){
 function streakUp(){ S.streak++; if(S.streak>S.best) S.best=S.streak; save(); if(S.streak%5===0) addMiles(10,'🔥 '+S.streak+' in a row!'); updateHud(); }
 function streakReset(){ if(S.streak){ S.streak=0; save(); updateHud(); } }
 function updateHud(){
-  const m=$('#hm'); if(!m) return; m.textContent=S.miles.toLocaleString('en-GB');
-  const r=rankOf(S.miles); $('#hr').innerHTML=r.e+' <span class="rn">'+r.n+'</span>';
-  const st=$('#hs'); st.classList.toggle('hidden',S.streak<3); st.textContent='🔥 '+S.streak;
+  const m=$('#hm'); if(!m) return; const ds=String(Math.min(S.miles,99999)).padStart(4,'0');
+  if(m.dataset.v!==ds){ m.innerHTML=ds.split('').map(d=>'<i>'+d+'</i>').join(''); if(m.dataset.v) { m.classList.remove('tick'); void m.offsetWidth; m.classList.add('tick'); } m.dataset.v=ds; }
+  const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100;
+  $('#hr').innerHTML='<span class="hr-e">'+r.e+'</span><span class="hr-t"><span class="hr-lv">Lv '+(RANKS.indexOf(r)+1)+'</span><span class="rn">'+r.n+'</span><span class="hr-xp"><span style="width:'+pct+'%"></span></span></span>';
+  const st=$('#hs'); st.classList.toggle('hidden',S.streak<3); st.textContent='🔥 ×'+S.streak;
 }
 
 /* ---------- sound ---------- */
@@ -88,9 +90,9 @@ const popQ=[]; let popOpen=false;
 function queuePop(fn){ popQ.push(fn); if(!popOpen) nextPop(); }
 function nextPop(){ const fn=popQ.shift(); if(!fn){ popOpen=false; return; } popOpen=true; setTimeout(()=>fn(()=>nextPop()),250); }
 function rankUp(r){ queuePop(done=>{ sfx('badge'); confetti(); let cl;
-  cl=modal(h('div',{class:'center'},h('div',{class:'big-e'},r.e),h('div',{class:'kicker'},'New rank!'),h('h2',{},'You are now a '+r.n+'!'),
+  cl=modal(h('div',{class:'center'},h('div',{class:'lvup'},'Level up!'),h('div',{class:'popbadge'},patch(r.e,PARK.forest,120)),h('div',{class:'kicker'},'Level '+(RANKS.indexOf(r)+1)+' · new rank'),h('h2',{class:'disp'},r.n),
     h('p',{},'Keep collecting miles to reach the next rank.'),h('button',{class:'btn primary',onclick:()=>cl()},'Awesome! 🎉')),{onClose:done}); }); }
-function confetti(){ const cols=['#c4532f','#e3a338','#1f7a80','#5f8a55','#3567a8','#7b5aa6']; const box=h('div',{class:'confetti'});
+function confetti(){ const cols=['#C8642A','#E2A14A','#2C5A3F','#F3EBDD','#8C3F1F','#5E7F4F']; const box=h('div',{class:'confetti'});
   for(let i=0;i<70;i++) box.append(h('i',{style:`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${Math.random()*0.7}s;animation-duration:${1.8+Math.random()*1.5}s`}));
   document.body.append(box); setTimeout(()=>box.remove(),4000); }
 
@@ -99,7 +101,7 @@ function doneCount(){ return STATIONS.filter(s=>stS(s.id).done).length; }
 function caughtCount(){ return VOCAB.filter(v=>S.words[v.id]).length; }
 function checkBadges(){ BADGES.forEach(b=>{ let ok=false; try{ ok=b.f(); }catch(e){}
   if(!S.badges[b.id]&&ok){ S.badges[b.id]=Date.now(); save();
-    queuePop(done=>{ sfx('badge'); let cl; cl=modal(h('div',{class:'center'},h('div',{class:'badge-big'},b.e),h('div',{class:'kicker'},'Badge unlocked!'),h('h2',{},b.n),h('p',{},b.d),h('button',{class:'btn primary',onclick:()=>cl()},'Cool! 😎')),{onClose:done}); }); } }); }
+    queuePop(done=>{ sfx('badge'); let cl; cl=modal(h('div',{class:'center'},h('div',{class:'popbadge'},patch(b.e,PARK.rust,120)),h('div',{class:'kicker'},'Badge unlocked'),h('h2',{class:'disp'},b.n),h('p',{},b.d),h('button',{class:'btn primary',onclick:()=>cl()},'Cool! 😎')),{onClose:done}); }); } }); }
 
 /* ---------- words ---------- */
 function wordPop(id){ const v=VMAP[id]; if(!v) return; const caught=!!S.words[id];
@@ -144,7 +146,7 @@ function openStation(id,idx){
   st.step=idx; if(idx>st.max) st.max=idx; save();
   const app=$('#app'); app.innerHTML=''; const step=D.steps[idx];
   app.append(h('div',{class:'st-head'},h('button',{class:'btn ghost sm',onclick:()=>go('home')},'◀ Map'),
-    h('div',{class:'st-title'},h('div',{class:'st-e'},D.e),h('div',{},h('div',{class:'kicker'},'Station '+D.n+' · '+D.sub),h('h2',{},D.t)))));
+    h('div',{class:'st-title'},patch(D.e,D.col,54),h('div',{},h('div',{class:'kicker'},'Station '+D.n+' / 8 · '+D.sub),h('h2',{class:'disp'},D.t)))));
   const dots=h('div',{class:'dots'});
   D.steps.forEach((s,i)=>{ const ok=st.steps[i]&&st.steps[i].done; const reach=i<=st.max||st.done;
     dots.append(h('button',{class:'dot'+(i===idx?' cur':'')+(ok?' ok':''),disabled:!reach,title:s.title||'',onclick:()=>openStation(id,i)},String(i+1))); });

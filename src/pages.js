@@ -4,45 +4,74 @@
 const PAGES={};
 function go(page,...args){ NAV++; PAGES[page](...args); window.scrollTo(0,0); updateHud(); }
 
-function rankBox(){ const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100;
-  return h('div',{class:'rankbox'},h('span',{class:'re'},r.e),h('div',{class:'kicker'},'Your rank'),h('b',{},r.n),h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' miles'+(n?' · '+(n.m-S.miles)+' to “'+n.n+'”':' · top rank!')),
-    h('div',{class:'prog'},h('div',{style:'width:'+pct+'%'}))); }
+function rankBox(){ const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100; const lv=RANKS.indexOf(r)+1;
+  return h('div',{class:'rankbox'},patch(r.e,PARK.forest,52),h('div',{class:'rb-t'},h('div',{class:'kicker'},'Level '+lv+' · Rank'),h('b',{class:'disp'},r.n),
+    h('div',{class:'xp'},h('div',{style:'width:'+pct+'%'})),h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' mi'+(n?' · '+(n.m-S.miles)+' to '+n.n:' · top rank!')))); }
 
 /* ---------- home ---------- */
 const ROUTE_PTS=[[770,80],[590,80],[410,80],[230,80],[230,250],[410,250],[590,250],[770,250]];
+const ROAD_D='M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320';
+function sign(x,y,txt){ const w=Math.round(txt.length*8.6+22); return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="24" rx="4" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="2"/>'+
+  '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" class="rt-sign">'+esc(txt.toUpperCase())+'</text></g>'; }
 function routeSVG(){ const ns='http://www.w3.org/2000/svg'; const cur=STATIONS.findIndex(s=>!stS(s.id).done);
-  let g='<path d="M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320" fill="none" stroke="#8d7a66" stroke-width="30" stroke-linecap="round"/>'+
-    '<path d="M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320" fill="none" stroke="#fff6e0" stroke-width="3" stroke-dasharray="14 12"/>';
-  g+='<g><circle cx="940" cy="70" r="26" fill="#fff" stroke="#8d7a66" stroke-width="3"/><text x="940" y="80" text-anchor="middle" font-size="26">🗽</text><text x="940" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#5a4a3a">New York</text></g>';
-  g+='<g><circle cx="930" cy="320" r="26" fill="#fff" stroke="#8d7a66" stroke-width="3"/><text x="930" y="330" text-anchor="middle" font-size="26">🏁</text></g>';
-  STATIONS.forEach((s,i)=>{ const p=ROUTE_PTS[i]; const st=stS(s.id); const locked=!isUnlocked(i); const isCur=i===cur;
-    const fill=st.done?'#5f8a55':isCur?'#c4532f':locked?'#cfc3b0':'#e3a338';
-    g+='<g class="stop'+(locked?' locked':'')+'" data-i="'+i+'">'+(isCur?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="40" fill="none" stroke="#c4532f" stroke-width="3" opacity=".5"><animate attributeName="r" values="34;44;34" dur="1.6s" repeatCount="indefinite"/></circle>':'')+
-      '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="33" fill="'+fill+'" stroke="#fff" stroke-width="4"/>'+
-      '<text x="'+p[0]+'" y="'+(p[1]+11)+'" text-anchor="middle" font-size="30">'+(locked?'🔒':s.e)+'</text>'+
-      '<circle cx="'+(p[0]+26)+'" cy="'+(p[1]-24)+'" r="13" fill="#2a2420"/><text x="'+(p[0]+26)+'" y="'+(p[1]-19)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+(st.done?'✓':s.n)+'</text>'+
-      '<text x="'+p[0]+'" y="'+(p[1]+56)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#3d3026">'+esc(s.short)+'</text>'+
-      (st.done?'<text x="'+p[0]+'" y="'+(p[1]+76)+'" text-anchor="middle" font-size="15" fill="#e3a338">'+'★'.repeat(st.stars||1)+'</text>':'')+'</g>';
-    if(isCur) g+='<text class="van" x="'+(p[0]-58)+'" y="'+(p[1]-20)+'" font-size="34">🚐</text>'; });
+  let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9CF"/><stop offset="1" stop-color="#EBD7B2"/></linearGradient></defs>'+
+    '<rect width="1000" height="400" fill="url(#sky)"/>'+
+    '<circle cx="120" cy="40" r="26" fill="#F2C987"/>'+
+    '<polygon points="0,60 60,20 110,48 170,6 240,44 300,18 360,50 430,14 500,46 560,24 620,52 690,10 760,44 830,22 900,48 1000,16 1000,120 0,120" fill="#E3C79A" opacity=".7"/>'+
+    '<polygon points="300,200 330,150 400,150 420,200" fill="#D69A62" opacity=".75"/><polygon points="560,205 575,168 640,168 660,205" fill="#C98552" opacity=".7"/>'+
+    '<path d="M0,175 C120,150 160,205 300,188 S520,150 640,182 S860,205 1000,170" fill="none" stroke="#9cc3cf" stroke-width="9" stroke-linecap="round" opacity=".8"/>'+
+    '<polygon points="0,400 0,330 120,300 260,336 420,306 600,340 760,300 1000,338 1000,400" fill="#B9B98C" opacity=".55"/>';
+  const tree=(x,y,s)=>'<polygon points="'+x+','+(y-26*s)+' '+(x-9*s)+','+y+' '+(x+9*s)+','+y+'" fill="#2C5A3F"/>';
+  [[130,118,1],[146,124,.8],[480,150,.9],[495,156,.7],[690,140,1],[870,130,.8],[300,320,1],[316,326,.8],[680,318,.9],[110,360,1],[860,370,.9],[876,376,.7]].forEach(t=>g+=tree(t[0],t[1],t[2]));
+  g+='<path d="'+ROAD_D+'" fill="none" stroke="#F3EBDD" stroke-width="44" stroke-linecap="round"/>'+
+     '<path d="'+ROAD_D+'" fill="none" stroke="#4a4540" stroke-width="36" stroke-linecap="round"/>'+
+     '<path d="'+ROAD_D+'" fill="none" stroke="#E2A14A" stroke-width="3" stroke-dasharray="16 12"/>';
+  const end=(x,y,e,lbl)=>'<g><circle cx="'+x+'" cy="'+y+'" r="28" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="22" fill="#1F3D2B"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="24">'+e+'</text>'+(lbl?sign(x,y+34,lbl):'')+'</g>';
+  g+=end(940,70,'🗽','New York')+end(930,320,'🏁','');
+  STATIONS.forEach((s,i)=>{ const p=ROUTE_PTS[i],x=p[0],y=p[1]; const st=stS(s.id); const locked=!isUnlocked(i); const isCur=i===cur;
+    const col=locked?'#8a8273':s.col;
+    g+='<g class="stop'+(locked?' locked':'')+'" data-i="'+i+'">'+
+      (isCur?'<circle cx="'+x+'" cy="'+y+'" r="42" fill="none" stroke="#C8642A" stroke-width="4" opacity=".6"><animate attributeName="r" values="38;50;38" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="1.6s" repeatCount="indefinite"/></circle>':'')+
+      '<circle cx="'+x+'" cy="'+(y+4)+'" r="37" fill="rgba(0,0,0,.22)"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="37" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="3"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="31" fill="'+col+'"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="26" fill="none" stroke="#F3EBDD" stroke-width="2" stroke-dasharray="4 3" opacity=".75"/>'+
+      '<text x="'+x+'" y="'+(y+10)+'" text-anchor="middle" font-size="28"'+(locked?' opacity=".75"':'')+'>'+(locked?'🔒':s.e)+'</text>'+
+      '<rect x="'+(x+18)+'" y="'+(y-42)+'" width="26" height="22" rx="5" fill="'+(st.done?'#E2A14A':'#1F3D2B')+'" stroke="#F3EBDD" stroke-width="2"/>'+
+      '<text x="'+(x+31)+'" y="'+(y-25)+'" text-anchor="middle" class="rt-num"'+(st.done?' fill="#1F3D2B"':'')+'>'+(st.done?'✓':s.n)+'</text>'+
+      sign(x,y+42,s.short)+
+      (st.done?'<text x="'+x+'" y="'+(y+88)+'" text-anchor="middle" class="rt-stars">'+'★'.repeat(st.stars||1)+'<tspan fill="#c9b99c">'+'★'.repeat(3-(st.stars||1))+'</tspan></text>':'')+'</g>'; });
+  let vx,vy,flip;
+  if(cur<0){ vx=870; vy=300; flip=false; } else { const p=ROUTE_PTS[cur]; if(cur<4){ vx=p[0]+88; vy=p[1]+6; flip=true; } else { vx=p[0]-88; vy=p[1]+6; flip=false; } }
+  g+='<g transform="translate('+vx+','+vy+')"><g class="van">'+vanG(flip)+'</g></g>';
   const wrap=h('div',{html:'<svg class="route" viewBox="0 0 1000 400" xmlns="'+ns+'">'+g+'</svg>'});
   $$('.stop',wrap).forEach(el=>el.addEventListener('click',()=>{ const i=+el.dataset.i; if(isUnlocked(i)) openStation(STATIONS[i].id); else toast('🔒 Finish station '+i+' first!'); }));
   return wrap; }
+function statTile(lbl,val,max){ return h('div',{class:'stat'},h('b',{},String(val),h('span',{},' / '+max)),h('div',{},lbl)); }
 PAGES.home=()=>{ const app=$('#app'); app.innerHTML=''; const dn=doneCount(); const ni=STATIONS.findIndex(s=>!stS(s.id).done);
-  app.append(h('div',{class:'hero'},h('div',{},h('div',{class:'kicker'},'Road Trip West · Thanksgiving in Wyoming'),h('h1',{},'Hi '+(S.name||'traveller')+'! 👋'),
-    h('p',{style:'margin:0'},dn===8?'You have finished the whole trip – amazing! 🏆':dn+' of 8 stations done.')),rankBox()));
-  app.append(h('div',{class:'card routecard'},routeSVG()));
-  if(ni>=0){ const s=STATIONS[ni]; const st=stS(s.id);
-    app.append(h('div',{class:'card nextcard'},h('div',{class:'ne'},s.e),h('div',{class:'grow'},h('div',{class:'kicker'},'Next stop · Station '+s.n),h('h2',{style:'margin:0'},s.t),h('div',{class:'small'},s.sub)),
-      h('button',{class:'btn primary big pulse',onclick:()=>openStation(s.id)},st.max>0?'Continue ▶':'Let’s go ▶'))); }
-  else app.append(h('div',{class:'card nextcard'},h('div',{class:'ne'},'🏆'),h('div',{class:'grow'},h('h2',{style:'margin:0'},'Trip complete!'),h('div',{class:'small'},'Practise in the Word Catcher, beat your highscores or look at your Travel Journal.')),
-    h('button',{class:'btn primary big',onclick:showCertificate},'My certificate')));
+  const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100; const lv=RANKS.indexOf(r)+1;
+  const stars=STATIONS.reduce((a,s)=>a+(stS(s.id).stars||0),0);
+  app.append(h('div',{class:'player'},
+    h('div',{class:'pl-main'},patch(r.e,PARK.forest,78),h('div',{class:'grow'},h('div',{class:'kicker'},'Player · Level '+lv),h('h1',{class:'disp'},S.name||'Traveller'),
+      h('div',{class:'pl-rank'},r.n+(n?'  →  '+n.n:'')),h('div',{class:'xp big'},h('div',{style:'width:'+pct+'%'})),
+      h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' miles'+(n?' · '+(n.m-S.miles)+' more to level '+(lv+1):' · top level reached!')))),
+    h('div',{class:'stats'},statTile('Stations',dn,8),statTile('Stars',stars,24),statTile('Badges',Object.keys(S.badges).length,BADGES.length),statTile('Words',caughtCount(),VOCAB.length))));
+  app.append(h('div',{class:'routecard'},h('div',{class:'signbar'},h('span',{},'Route map'),h('span',{class:'sb-r'},'New York → Cody, WY')),routeSVG()));
+  if(ni>=0){ const s=STATIONS[ni]; const st=stS(s.id); const prog=Math.round((st.max>0?st.max:0)/s.steps.length*100);
+    app.append(h('div',{class:'poster'},h('div',{class:'poster-art',html:landscapeSVG(ni)},patch(s.e,s.col,70)),
+      h('div',{class:'poster-body'},h('div',{class:'kicker'},'Next stop · Station '+s.n+' / 8'),h('h2',{class:'disp'},s.t),h('div',{class:'small'},s.sub+' · '+s.steps.length+' steps'),
+        st.max>0?h('div',{class:'xp',style:'max-width:260px;margin-top:8px'},h('div',{style:'width:'+prog+'%'})):null),
+      h('button',{class:'btn primary big pulse go',onclick:()=>openStation(s.id)},st.max>0?'Continue ▶':'Go ▶'))); }
+  else app.append(h('div',{class:'poster'},h('div',{class:'poster-art',html:landscapeSVG(1)},patch('🏆',PARK.rust,70)),h('div',{class:'poster-body'},h('div',{class:'kicker'},'Mission accomplished'),h('h2',{class:'disp'},'Trip complete!'),h('div',{class:'small'},'Practise in the Word Catcher, beat your highscores or look at your Travel Journal.')),
+    h('button',{class:'btn primary big go',onclick:showCertificate},'Certificate')));
   const grid=h('div',{class:'stgrid'});
-  STATIONS.forEach((s,i)=>{ const st=stS(s.id); const lk=!isUnlocked(i);
-    grid.append(h('button',{class:'stcard'+(lk?' locked':'')+(i===ni?' cur':''),onclick:()=>lk?toast('🔒 Finish station '+i+' first!'):openStation(s.id)},h('span',{class:'se'},lk?'🔒':s.e),
-      h('div',{},h('div',{class:'kicker'},'Station '+s.n+' · '+s.sub),h('b',{},s.t),h('div',{class:'small'},st.done?h('span',{class:'stars'},'★'.repeat(st.stars||1)+'☆'.repeat(3-(st.stars||1))):(i===ni?'▶ your next stop':lk?'locked':''))))); });
-  app.append(h('h3',{style:'margin-top:22px'},'🗺️ All stations'),grid);
-  app.append(h('div',{class:'row',style:'margin-top:18px'},h('button',{class:'btn ghost',onclick:()=>go('words')},'🧺 Word Catcher'),h('button',{class:'btn ghost',onclick:()=>go('games')},'🎮 Games & badges'),
-    h('button',{class:'btn ghost',onclick:()=>go('journal')},'📒 Travel Journal'),h('button',{class:'btn ghost',onclick:showHowTo},'❓ How it works')));
+  STATIONS.forEach((s,i)=>{ const st=stS(s.id); const lk=!isUnlocked(i); const sr=st.stars||0;
+    grid.append(h('button',{class:'stcard'+(lk?' locked':'')+(i===ni?' cur':'')+(st.done?' done':''),onclick:()=>lk?toast('🔒 Finish station '+i+' first!'):openStation(s.id)},patch(s.e,s.col,50,{locked:lk}),
+      h('div',{class:'grow'},h('div',{class:'kicker'},'Station '+s.n),h('b',{},s.t),h('div',{class:'stc-sub'},s.sub),
+        h('div',{class:'stc-f'},st.done?h('span',{class:'stars'},'★'.repeat(sr),h('span',{class:'off'},'★'.repeat(3-sr))):(i===ni?h('span',{class:'nowtag'},'▶ Next stop'):lk?h('span',{class:'small'},'Locked'):''))))); });
+  app.append(h('h3',{class:'sect'},'All stations'),grid);
+  app.append(h('div',{class:'quick'},h('button',{class:'qbtn',onclick:()=>go('words')},patch('🧺',PARK.pine,40),h('b',{},'Word Catcher')),h('button',{class:'qbtn',onclick:()=>go('games')},patch('🎮',PARK.rust,40),h('b',{},'Games & badges')),
+    h('button',{class:'qbtn',onclick:()=>go('journal')},patch('📒',PARK.ochre,40),h('b',{},'Travel Journal')),h('button',{class:'qbtn',onclick:showHowTo},patch('❓',PARK.forest,40),h('b',{},'How it works'))));
 };
 
 /* ---------- journal ---------- */
@@ -214,7 +243,7 @@ function showCertificate(){ const stars=STATIONS.reduce((a,s)=>a+(stS(s.id).star
 function welcome(){ const app=$('#app'); app.innerHTML=''; const inp=h('input',{placeholder:'Your first name',autocomplete:'off',autocorrect:'off',maxlength:30});
   const btn=h('button',{class:'btn primary big'},'Let’s go! 🚐'); const start=()=>{ const n=inp.value.trim(); if(!n){ shake(inp); inp.focus(); return; } S.name=n; S.seenIntro=true; save(); go('home'); setTimeout(showHowTo,400); };
   btn.onclick=start; inp.addEventListener('keydown',e=>{ if(e.key==='Enter') start(); });
-  app.append(h('div',{class:'card welcome'},h('div',{class:'wbig'},'🚐'),h('div',{class:'kicker'},'Unit: Wyoming'),h('h1',{},'Road Trip West'),h('h3',{style:'color:var(--muted);font-weight:600'},'Thanksgiving in Wyoming'),
+  app.append(h('div',{class:'card welcome'},h('div',{class:'wbig',html:vanSVG(96)}),h('div',{class:'kicker'},'Unit: Wyoming'),h('h1',{},'Road Trip West'),h('h3',{style:'color:var(--muted);font-weight:600'},'Thanksgiving in Wyoming'),
     h('p',{},'Join Nick and Laura on a trip to Cody, Wyoming. Discover the history of the West, meet Native American voices, learn a new tense – and write a blog entry for the class pinboard.'),
     h('p',{},h('b',{},'What’s your first name?')),inp,h('br'),btn)); }
 

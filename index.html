@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Road Trip West">
-<meta name="theme-color" content="#f5eee1">
+<meta name="theme-color" content="#1F3D2B">
 <title>Road Trip West – Thanksgiving in Wyoming</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚐</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231F3D2B'/><text x='50' y='70' text-anchor='middle' font-size='62'>🚐</text></svg>">
 <style>
 :root{--sand:#f5eee1;--paper:#fffdf8;--ink:#2a2420;--muted:#76695c;--line:#e7dcc9;--rust:#c4532f;--rust-d:#9e3d1d;--rust-l:#fbe6dc;--teal:#1f7a80;--teal-d:#155a5f;--teal-l:#dcefef;--mustard:#e3a338;--mustard-l:#fcf0d6;--sage:#5f8a55;--sage-l:#e4efdc;--blue:#3567a8;--blue-l:#e2ebf7;--green:#2e8a49;--green-l:#ddf3e3;--red:#c23b3b;--red-l:#fbe3e1;--purple:#7b5aa6;--purple-l:#efe8f7;--shadow:0 1px 0 rgba(70,45,20,.06),0 6px 20px rgba(70,45,20,.08);--r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -483,12 +483,215 @@ h3.sub{margin-top:22px;color:var(--teal-d)}
 .cert{text-align:center;border:10px double var(--rust);border-radius:20px;padding:30px;background:#fffdf5}
 .cert h1{font-family:Georgia,serif;color:var(--rust-d)}
 @media print{header.top,.stepnav,#toasts,.noprint{display:none!important}body{background:#fff}}
+/* =========================================================
+   THEME: National-park poster × road-trip game
+   (loaded after app.css and overrides it)
+   ========================================================= */
+:root{--sand:#ECE2CF;--paper:#FBF7EE;--ink:#1E2A22;--muted:#6B6253;--line:#DCCDB2;
+  --rust:#C8642A;--rust-d:#8C3F1F;--rust-l:#F7E2D1;--teal:#2C5A3F;--teal-d:#1F3D2B;--teal-l:#E0EADC;
+  --mustard:#E2A14A;--mustard-l:#FAEBCF;--sage:#5E7F4F;--sage-l:#E3ECDA;--green:#3B7A4A;--green-l:#DFEFE0;
+  --forest:#1F3D2B;--pine:#2C5A3F;--cream:#F3EBDD;
+  --disp:"Avenir Next Condensed","AvenirNextCondensed-Bold","Bahnschrift","Arial Narrow",sans-serif;
+  --body:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --shadow:0 2px 0 rgba(31,61,43,.07),0 10px 24px rgba(31,61,43,.09);--r:14px}
+body{font-family:var(--body);background-color:var(--sand);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%23d3bf98' stroke-width='1.1' opacity='.45'%3E%3Cpath d='M0 30C90 5 200 60 300 30S510 5 600 30'/%3E%3Cpath d='M0 62C110 40 190 95 300 66S500 40 600 62'/%3E%3Cpath d='M0 120C80 100 210 150 310 118S520 96 600 120'/%3E%3Cpath d='M0 150C100 132 200 175 300 150S490 128 600 150'/%3E%3Cpath d='M0 212C120 190 220 238 330 208S520 190 600 212'/%3E%3Cpath d='M0 262C90 248 210 290 300 262S500 244 600 262'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,h3,h4,.disp{font-family:var(--disp);font-weight:700;letter-spacing:.01em}
+.disp{text-transform:uppercase;letter-spacing:.03em}
+.kicker{font-family:var(--disp);font-weight:700;letter-spacing:.14em;color:var(--rust);font-size:12.5px}
+
+/* ---------- patch = emoji medallion ---------- */
+.patch{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--ps,56px);height:var(--ps,56px);border-radius:50%;background:var(--pc,#2C5A3F);
+  box-shadow:0 0 0 3px #F3EBDD,0 0 0 5px #1F3D2B,0 5px 0 5px rgba(31,61,43,.22)}
+.patch::before{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border-radius:50%;border:2px dashed rgba(243,235,221,.65)}
+.patch::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;background:linear-gradient(155deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 42%,rgba(0,0,0,.14) 100%)}
+.patch .pe{position:relative;z-index:1;font-size:calc(var(--ps,56px)*.5);line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.patch.locked{background:#8a8273}
+.patch.locked .pe{opacity:.8;filter:grayscale(1) drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+/* existing emoji spots get the same medallion look */
+.bdg .be,.mode .me,.gamecard .ge,.scene-emoji,.big-e,.welcome .wbig{display:grid;place-items:center;border-radius:50%;background:var(--pine);margin:0 auto 10px;
+  box-shadow:0 0 0 3px #F3EBDD,0 0 0 5px #1F3D2B,0 5px 0 5px rgba(31,61,43,.2);position:relative}
+.bdg .be{width:64px;height:64px;font-size:32px;background:var(--rust)}
+.mode .me{width:58px;height:58px;font-size:28px}
+.gamecard .ge{width:86px;height:86px;font-size:42px;background:var(--rust)}
+.big-e{width:110px;height:110px;font-size:56px;margin-top:6px}
+.welcome .wbig{width:130px;height:130px;font-size:0;background:var(--forest)}
+.scene-emoji{width:66px;height:66px;font-size:32px;flex:none;margin:0;background:var(--rust);white-space:normal}
+.bdg .be,.mode .me,.gamecard .ge,.scene-emoji,.big-e{filter:none}
+.bdg .be>*,.gamecard .ge{text-shadow:0 2px 0 rgba(0,0,0,.25)}
+
+/* ---------- header HUD ---------- */
+header.top{background:var(--forest);border-bottom:0;box-shadow:inset 0 -4px 0 var(--rust),0 4px 14px rgba(0,0,0,.18);color:var(--cream);padding-bottom:12px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo{color:var(--cream);font-family:var(--disp);font-size:21px;text-transform:uppercase;letter-spacing:.08em;gap:8px}
+.logo .lt b{color:var(--mustard)}
+.logo .lgo{display:inline-block;line-height:0}
+.odo{display:inline-flex;align-items:center;gap:6px;background:#0f2418;border:2px solid #3e6a50;border-radius:10px;padding:3px 7px 3px 9px}
+.odo-l{font-family:var(--disp);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard)}
+.odo-d{display:inline-flex;gap:2px}
+.odo-d i{font-style:normal;font-family:var(--disp);font-weight:700;font-size:18px;line-height:1;width:15px;padding:4px 0 3px;text-align:center;background:linear-gradient(#2a2a26,#111 50%,#2a2a26);color:#F3EBDD;border-radius:3px;font-variant-numeric:tabular-nums}
+.odo-d.tick i{animation:tick .45s}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.2}100%{transform:none;opacity:1}}
+.rankchip{display:inline-flex;align-items:center;gap:7px;background:rgba(243,235,221,.1);border:1px solid rgba(243,235,221,.25);border-radius:999px;padding:3px 12px 3px 3px}
+.hr-e{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rust);font-size:16px;box-shadow:0 0 0 2px #F3EBDD}
+.hr-t{display:flex;flex-direction:column;line-height:1.05}
+.hr-lv{font-family:var(--disp);font-size:10px;letter-spacing:.14em;color:var(--mustard);text-transform:uppercase}
+.rankchip .rn{font-family:var(--disp);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.hr-xp{display:block;width:86px;height:4px;background:rgba(243,235,221,.2);border-radius:4px;margin-top:3px;overflow:hidden}
+.hr-xp span{display:block;height:100%;background:var(--mustard)}
+.pill.streak{background:var(--rust);border-color:var(--rust);color:#fff;font-family:var(--disp);letter-spacing:.04em}
+.navb{width:42px;height:42px;border-radius:50%;font-size:20px;background:rgba(243,235,221,.08);border:1px solid rgba(243,235,221,.22);margin-left:4px}
+.navb:active{background:rgba(243,235,221,.25)}
+@media (max-width:700px){.rankchip .hr-xp{display:none}.odo-l{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{border-radius:10px;background:#E8DCC6;box-shadow:0 4px 0 #C9B898;font-weight:700}
+.btn:active{box-shadow:0 1px 0 #C9B898;transform:translateY(3px)}
+.btn.primary{background:var(--rust);box-shadow:0 4px 0 var(--rust-d)}
+.btn.primary:active{box-shadow:0 1px 0 var(--rust-d)}
+.btn.teal{background:var(--pine);box-shadow:0 4px 0 var(--forest)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #24502f}
+.btn.ghost{background:var(--paper);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.big{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:21px}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 var(--rust-d),0 0 0 0 rgba(200,100,42,.55)}50%{box-shadow:0 4px 0 var(--rust-d),0 0 0 12px rgba(200,100,42,0)}}
+
+/* ---------- cards & generic ---------- */
+.card{border-radius:var(--r);border:1px solid var(--line);background:var(--paper)}
+.task{background:#EAF0E6;border-left:6px solid var(--pine);border-radius:0 10px 10px 0}
+.task::before{content:"Your task";color:var(--pine);font-family:var(--disp);letter-spacing:.14em}
+.tip{border-radius:0 10px 10px 0}
+.qn{background:var(--forest);font-family:var(--disp)}
+.opt{border-radius:10px;background:#FDFAF3}
+.toast{background:var(--forest);font-family:var(--disp);letter-spacing:.05em;font-size:17px;border:2px solid var(--mustard)}
+.toast.mi{background:var(--forest);color:var(--mustard)}
+.toast.bad{background:#7a2b1c;border-color:#c35a44}
+.modal{border-radius:18px;border:3px solid var(--forest);box-shadow:0 0 0 6px rgba(243,235,221,.9),0 24px 60px rgba(0,0,0,.35)}
+.mclose{background:#EDE3D0}
+.popbadge{margin:18px auto 20px;display:flex;justify-content:center;animation:spinIn .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes spinIn{0%{transform:scale(.2) rotate(-200deg);opacity:0}100%{transform:none;opacity:1}}
+.lvup{display:inline-block;font-family:var(--disp);font-size:30px;text-transform:uppercase;letter-spacing:.12em;color:#fff;background:var(--rust);padding:2px 18px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 4px 0 var(--rust-d);animation:pop .4s}
+
+/* ---------- home: player card ---------- */
+.player{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--forest);color:var(--cream);border-radius:var(--r);padding:18px 20px;margin:4px 0 14px;box-shadow:var(--shadow);border:3px solid #F3EBDD;outline:2px solid var(--forest)}
+.pl-main{display:flex;gap:18px;align-items:center;flex:1;min-width:280px}
+.pl-main .grow{flex:1}
+.player .kicker{color:var(--mustard)}
+.player h1{margin:2px 0 0;font-size:34px;color:#fff;line-height:1}
+.pl-rank{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#E8D9BC;font-size:15px;margin:2px 0 6px}
+.player .small{color:#CFC2A8}
+.xp{height:10px;background:rgba(0,0,0,.12);border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.xp>div{height:100%;border-radius:99px;background:repeating-linear-gradient(135deg,#E2A14A 0 10px,#d59135 10px 20px)}
+.player .xp{background:rgba(0,0,0,.3)}
+.xp.big{height:14px;max-width:360px;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:8px}
+.stat{background:rgba(243,235,221,.08);border:1px solid rgba(243,235,221,.2);border-radius:10px;padding:8px 10px;text-align:center;font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:#CFC2A8}
+.stat b{display:block;font-size:24px;color:#fff;letter-spacing:0}
+.stat b span{font-size:13px;color:#A99D85}
+@media (max-width:700px){.stats{grid-template-columns:repeat(4,1fr);width:100%}}
+
+/* route map */
+.routecard{border-radius:var(--r);overflow:hidden;border:3px solid var(--forest);box-shadow:var(--shadow);margin:12px 0;background:#EBD7B2;padding:0}
+.signbar{display:flex;justify-content:space-between;align-items:center;background:var(--forest);color:var(--cream);font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:14px;padding:7px 14px;border-bottom:3px solid var(--rust)}
+.sb-r{color:var(--mustard)}
+.route{display:block}
+.rt-sign{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.06em;fill:#1F3D2B}
+.rt-num{font-family:var(--disp);font-weight:700;font-size:15px;fill:#F3EBDD}
+.rt-stars{font-size:17px;fill:#E2A14A;stroke:#8C3F1F;stroke-width:.6;letter-spacing:2px}
+.van{animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.stop:active circle{opacity:.85}
+
+/* next-stop poster */
+.poster{display:flex;align-items:stretch;flex-wrap:wrap;background:var(--paper);border:3px solid var(--forest);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+.poster-art{position:relative;width:230px;min-height:150px;flex:none;display:grid;place-items:center;background:#E7A35C;border-right:3px solid var(--forest)}
+.poster-art svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.poster-art .patch{z-index:1;margin-bottom:28px}
+.poster-body{flex:1;min-width:220px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.poster-body h2{margin:2px 0 2px;font-size:30px;color:var(--forest);line-height:1.05}
+.poster .go{align-self:center;margin:16px 18px 16px 0}
+@media (max-width:640px){.poster-art{width:100%;border-right:0;border-bottom:3px solid var(--forest)}.poster .go{margin:0 18px 16px}}
+
+/* level select */
+h3.sect{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;color:var(--forest);font-size:17px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+h3.sect::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--forest) 0 10px,transparent 10px 16px);opacity:.35}
+.stcard{border-radius:12px;border:2px solid var(--line);gap:14px;padding:12px 14px;align-items:center;box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.stcard:active{transform:translateY(2px)}
+.stcard .grow{flex:1;min-width:0}
+.stcard b{font-family:var(--disp);font-size:18px;text-transform:uppercase;letter-spacing:.03em;color:var(--forest);display:block;line-height:1.1}
+.stcard .kicker{font-size:11px}
+.stcard.locked{opacity:1;filter:none;background:#EDE5D6;border-style:dashed;box-shadow:none}
+.stcard.locked b{color:#8a8273}.stcard.locked .kicker{color:#9a917f}
+.stcard.cur{border-color:var(--rust);box-shadow:0 3px 0 var(--rust-d)}
+.stcard.done{border-color:#b9cbb0}
+.stc-f{margin-top:3px;font-size:14px}
+.stars{color:#E2A14A;letter-spacing:2px;font-size:17px;-webkit-text-stroke:.4px #8C3F1F}
+.stars .off{color:#d8ccb4;-webkit-text-stroke:0}
+.nowtag{display:inline-block;background:var(--rust);color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:12px;border-radius:4px;padding:1px 8px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+.qbtn{display:flex;align-items:center;gap:14px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 3px 0 var(--line)}
+.qbtn b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--forest)}
+.qbtn:active{transform:translateY(2px)}
+
+/* rank box (journal etc.) */
+.rankbox{display:flex;align-items:center;gap:14px;border:2px solid var(--forest);border-radius:12px;min-width:260px}
+.rankbox .rb-t{flex:1}
+.rankbox b{font-size:20px;color:var(--forest)}
+.rankbox .xp{margin:5px 0 3px}
+
+/* ---------- station pages ---------- */
+.st-head{background:var(--forest);color:var(--cream);border-radius:var(--r);padding:12px 14px;gap:16px;border:3px solid #F3EBDD;outline:2px solid var(--forest);margin-top:4px}
+.st-head .btn.ghost{background:rgba(243,235,221,.1);border-color:rgba(243,235,221,.3);color:var(--cream);box-shadow:none}
+.st-title{gap:16px}
+.st-title .kicker{color:var(--mustard)}
+.st-title h2{color:#fff;font-size:27px;line-height:1.05}
+.dots{gap:0;margin:16px 0 6px;position:relative}
+.dot{width:32px;height:32px;margin-right:8px;border-radius:50%;background:#E2D6C0;font-family:var(--disp);color:#857a66;position:relative}
+.dot:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:8px;height:3px;background:#d3c4a8;transform:translateY(-50%)}
+.dot.ok{background:var(--pine);color:#fff}
+.dot.ok:not(:last-child)::after{background:var(--pine)}
+.dot.cur{box-shadow:0 0 0 3px var(--rust);background:#fff;color:var(--rust)}
+.dot.ok.cur{background:var(--pine);color:#fff}
+.step-title{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;color:var(--rust-d);font-size:16px}
+.stepnav{background:rgba(31,61,43,.96);border-top:3px solid var(--rust)}
+.stepnav .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(243,235,221,.35);box-shadow:none}
+.scene{background:var(--forest);border:3px solid #F3EBDD;outline:2px solid var(--forest);border-radius:var(--r);position:relative;overflow:hidden;padding-bottom:30px}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpolygon points='0,26 0,16 30,6 60,14 95,2 130,15 170,5 210,16 250,4 300,14 300,26' fill='%238C3F1F'/%3E%3Cpolygon points='0,26 0,20 50,12 100,22 160,13 230,22 300,16 300,26' fill='%23C8642A'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.mission{border:2px dashed var(--rust);background:var(--rust-l)}
+.av{box-shadow:0 0 0 2px #F3EBDD,0 0 0 4px #1F3D2B}
+.bub{border-radius:14px 14px 14px 4px}
+.partner{border:3px solid #6B4E7A;background:#FBF8FF}
+.teacher{border:3px solid var(--rust);background:#FFF7F1}
+.partner-h,.teacher-h{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;border-radius:4px}
+.counter,.segq{background:var(--forest)}
+.webbanner{background:linear-gradient(180deg,#E7A35C 0,#E7A35C 55%,#8C3F1F 55%,#8C3F1F 75%,#1F3D2B 75%)}
+
+/* ---------- journal, games, words ---------- */
+.stamp{border-width:5px}
+.stamp .sn{font-family:var(--disp)}
+.gamecard,.mode,.bdg{border-radius:12px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.gamecard h3,.mode b,.bdg b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;color:var(--forest)}
+.bdg.off{filter:grayscale(1);opacity:.5}
+.bigscore{font-family:var(--disp);color:var(--rust)}
+.g-title{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--forest)}
+.boxbar{background:var(--pine)}
+.fc-b{background:var(--forest)}
+.tbar-in{background:linear-gradient(90deg,#a3362a,#E2A14A,#3B7A4A)}
+.cert{border-color:var(--forest);background:#FBF7EE}
+.cert h1{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--forest)}
+.welcome h1{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--forest);font-size:40px}
+.welcome .wbig svg{width:96px;height:74px}
+.stc-sub{font-size:13px;color:var(--muted);line-height:1.3;margin-top:1px}
+.stcard.locked .stc-sub{color:#a39a88}
+.mission{border:2px solid var(--rust);background:#FBF1E4;border-radius:10px;position:relative}
+.mission-h{font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--rust)}
+.hud{flex-wrap:nowrap}
+@media (max-width:860px){.odo-l{display:none}.logo{font-size:18px;letter-spacing:.05em}.hr-xp{width:64px}.navb{width:38px;height:38px;font-size:18px;margin-left:2px}header.top{gap:6px;padding-left:10px;padding-right:10px}}
+@media (max-width:600px){.logo .lgo svg{width:36px}.rankchip .rn{font-size:13px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <button class="logo" id="logo" type="button"><span class="lgo">🚐</span><span class="lt">Road Trip West</span></button>
-  <div class="hud"><span class="pill miles">🛣️ <b id="hm">0</b> mi</span><span class="pill rank" id="hr"></span><span class="pill streak hidden" id="hs"></span></div>
+  <button class="logo" id="logo" type="button"><span class="lgo"><svg viewBox="-48 -62 96 74" width="46" height="36" aria-hidden="true"><g transform="scale(1,1)"><ellipse cx="0" cy="3" rx="44" ry="5" fill="rgba(0,0,0,.25)"/><rect x="-30" y="-50" width="44" height="6" rx="2" fill="#5b4632"/><rect x="-26" y="-58" width="20" height="9" rx="2" fill="#a0522d"/><rect x="-4" y="-56" width="14" height="7" rx="2" fill="#E2A14A"/><path d="M-40,-10 L-40,-34 Q-40,-44 -30,-44 L22,-44 Q32,-44 36,-34 L42,-18 L42,-10 Z" fill="#F3EBDD" stroke="#0f2418" stroke-width="2.5"/><path d="M-42,-14 L44,-14 L44,-2 Q44,2 40,2 L-38,2 Q-42,2 -42,-2 Z" fill="#C8642A" stroke="#0f2418" stroke-width="2.5"/><path d="M-40,-22 L42,-22" stroke="#C8642A" stroke-width="5"/><rect x="-34" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/><rect x="-16" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/><rect x="2" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/><path d="M22,-38 L30,-38 L36,-26 L22,-26 Z" fill="#2C5A3F"/><circle cx="41" cy="-8" r="3" fill="#FFE08A"/><circle cx="-24" cy="2" r="9" fill="#1b1b1b"/><circle cx="-24" cy="2" r="4" fill="#d9d2c3"/><circle cx="26" cy="2" r="9" fill="#1b1b1b"/><circle cx="26" cy="2" r="4" fill="#d9d2c3"/></g></svg></span><span class="lt">Road Trip <b>West</b></span></button>
+  <div class="hud"><span class="odo" title="Miles"><span class="odo-l">Miles</span><span id="hm" class="odo-d"></span></span><span class="rankchip" id="hr"></span><span class="pill streak hidden" id="hs"></span></div>
   <nav class="nav"><button class="navb" type="button" data-go="journal" title="Travel Journal">📒</button><button class="navb" type="button" data-go="words" title="Word Catcher">🧺</button><button class="navb" type="button" data-go="games" title="Games &amp; badges">🎮</button><button class="navb" type="button" id="gear" title="Settings">⚙️</button></nav>
 </header>
 <main id="app"></main>
@@ -558,9 +761,11 @@ function addMiles(n,label){
 function streakUp(){ S.streak++; if(S.streak>S.best) S.best=S.streak; save(); if(S.streak%5===0) addMiles(10,'🔥 '+S.streak+' in a row!'); updateHud(); }
 function streakReset(){ if(S.streak){ S.streak=0; save(); updateHud(); } }
 function updateHud(){
-  const m=$('#hm'); if(!m) return; m.textContent=S.miles.toLocaleString('en-GB');
-  const r=rankOf(S.miles); $('#hr').innerHTML=r.e+' <span class="rn">'+r.n+'</span>';
-  const st=$('#hs'); st.classList.toggle('hidden',S.streak<3); st.textContent='🔥 '+S.streak;
+  const m=$('#hm'); if(!m) return; const ds=String(Math.min(S.miles,99999)).padStart(4,'0');
+  if(m.dataset.v!==ds){ m.innerHTML=ds.split('').map(d=>'<i>'+d+'</i>').join(''); if(m.dataset.v) { m.classList.remove('tick'); void m.offsetWidth; m.classList.add('tick'); } m.dataset.v=ds; }
+  const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100;
+  $('#hr').innerHTML='<span class="hr-e">'+r.e+'</span><span class="hr-t"><span class="hr-lv">Lv '+(RANKS.indexOf(r)+1)+'</span><span class="rn">'+r.n+'</span><span class="hr-xp"><span style="width:'+pct+'%"></span></span></span>';
+  const st=$('#hs'); st.classList.toggle('hidden',S.streak<3); st.textContent='🔥 ×'+S.streak;
 }
 
 /* ---------- sound ---------- */
@@ -585,9 +790,9 @@ const popQ=[]; let popOpen=false;
 function queuePop(fn){ popQ.push(fn); if(!popOpen) nextPop(); }
 function nextPop(){ const fn=popQ.shift(); if(!fn){ popOpen=false; return; } popOpen=true; setTimeout(()=>fn(()=>nextPop()),250); }
 function rankUp(r){ queuePop(done=>{ sfx('badge'); confetti(); let cl;
-  cl=modal(h('div',{class:'center'},h('div',{class:'big-e'},r.e),h('div',{class:'kicker'},'New rank!'),h('h2',{},'You are now a '+r.n+'!'),
+  cl=modal(h('div',{class:'center'},h('div',{class:'lvup'},'Level up!'),h('div',{class:'popbadge'},patch(r.e,PARK.forest,120)),h('div',{class:'kicker'},'Level '+(RANKS.indexOf(r)+1)+' · new rank'),h('h2',{class:'disp'},r.n),
     h('p',{},'Keep collecting miles to reach the next rank.'),h('button',{class:'btn primary',onclick:()=>cl()},'Awesome! 🎉')),{onClose:done}); }); }
-function confetti(){ const cols=['#c4532f','#e3a338','#1f7a80','#5f8a55','#3567a8','#7b5aa6']; const box=h('div',{class:'confetti'});
+function confetti(){ const cols=['#C8642A','#E2A14A','#2C5A3F','#F3EBDD','#8C3F1F','#5E7F4F']; const box=h('div',{class:'confetti'});
   for(let i=0;i<70;i++) box.append(h('i',{style:`left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-delay:${Math.random()*0.7}s;animation-duration:${1.8+Math.random()*1.5}s`}));
   document.body.append(box); setTimeout(()=>box.remove(),4000); }
 
@@ -596,7 +801,7 @@ function doneCount(){ return STATIONS.filter(s=>stS(s.id).done).length; }
 function caughtCount(){ return VOCAB.filter(v=>S.words[v.id]).length; }
 function checkBadges(){ BADGES.forEach(b=>{ let ok=false; try{ ok=b.f(); }catch(e){}
   if(!S.badges[b.id]&&ok){ S.badges[b.id]=Date.now(); save();
-    queuePop(done=>{ sfx('badge'); let cl; cl=modal(h('div',{class:'center'},h('div',{class:'badge-big'},b.e),h('div',{class:'kicker'},'Badge unlocked!'),h('h2',{},b.n),h('p',{},b.d),h('button',{class:'btn primary',onclick:()=>cl()},'Cool! 😎')),{onClose:done}); }); } }); }
+    queuePop(done=>{ sfx('badge'); let cl; cl=modal(h('div',{class:'center'},h('div',{class:'popbadge'},patch(b.e,PARK.rust,120)),h('div',{class:'kicker'},'Badge unlocked'),h('h2',{class:'disp'},b.n),h('p',{},b.d),h('button',{class:'btn primary',onclick:()=>cl()},'Cool! 😎')),{onClose:done}); }); } }); }
 
 /* ---------- words ---------- */
 function wordPop(id){ const v=VMAP[id]; if(!v) return; const caught=!!S.words[id];
@@ -641,7 +846,7 @@ function openStation(id,idx){
   st.step=idx; if(idx>st.max) st.max=idx; save();
   const app=$('#app'); app.innerHTML=''; const step=D.steps[idx];
   app.append(h('div',{class:'st-head'},h('button',{class:'btn ghost sm',onclick:()=>go('home')},'◀ Map'),
-    h('div',{class:'st-title'},h('div',{class:'st-e'},D.e),h('div',{},h('div',{class:'kicker'},'Station '+D.n+' · '+D.sub),h('h2',{},D.t)))));
+    h('div',{class:'st-title'},patch(D.e,D.col,54),h('div',{},h('div',{class:'kicker'},'Station '+D.n+' / 8 · '+D.sub),h('h2',{class:'disp'},D.t)))));
   const dots=h('div',{class:'dots'});
   D.steps.forEach((s,i)=>{ const ok=st.steps[i]&&st.steps[i].done; const reach=i<=st.max||st.done;
     dots.append(h('button',{class:'dot'+(i===idx?' cur':'')+(ok?' ok':''),disabled:!reach,title:s.title||'',onclick:()=>openStation(id,i)},String(i+1))); });
@@ -1054,6 +1259,49 @@ C.maps=(s,el,api)=>{ const v=mapViewer(); el.append(v.el); const seen=new Set([1
   if(api.revisit){ started=true; next(); }
 };
 /* =========================================================
+   Art: van, patches (emoji medallions), landscapes
+   National-park poster look
+   ========================================================= */
+const PARK={forest:'#1F3D2B',pine:'#2C5A3F',rust:'#C8642A',rustd:'#8C3F1F',ochre:'#E2A14A',cream:'#F3EBDD',sand:'#E7D3AF',sky:'#F2E2C4'};
+
+/* side view of a vintage camper van; drawn facing right, centred on (0,0) = road contact */
+function vanG(flip){
+  return '<g transform="scale('+(flip?-1:1)+',1)">'+
+    '<ellipse cx="0" cy="3" rx="44" ry="5" fill="rgba(0,0,0,.25)"/>'+
+    '<rect x="-30" y="-50" width="44" height="6" rx="2" fill="#5b4632"/>'+
+    '<rect x="-26" y="-58" width="20" height="9" rx="2" fill="#a0522d"/><rect x="-4" y="-56" width="14" height="7" rx="2" fill="#E2A14A"/>'+
+    '<path d="M-40,-10 L-40,-34 Q-40,-44 -30,-44 L22,-44 Q32,-44 36,-34 L42,-18 L42,-10 Z" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="2.5"/>'+
+    '<path d="M-42,-14 L44,-14 L44,-2 Q44,2 40,2 L-38,2 Q-42,2 -42,-2 Z" fill="#C8642A" stroke="#1F3D2B" stroke-width="2.5"/>'+
+    '<path d="M-40,-22 L42,-22" stroke="#C8642A" stroke-width="5"/>'+
+    '<rect x="-34" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/><rect x="-16" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/><rect x="2" y="-38" width="14" height="11" rx="2" fill="#2C5A3F"/>'+
+    '<path d="M22,-38 L30,-38 L36,-26 L22,-26 Z" fill="#2C5A3F"/>'+
+    '<rect x="-36" y="-36" width="3" height="3" fill="#fff" opacity=".5"/><rect x="-14" y="-36" width="3" height="3" fill="#fff" opacity=".5"/>'+
+    '<circle cx="41" cy="-8" r="3" fill="#FFE08A"/>'+
+    '<circle cx="-24" cy="2" r="9" fill="#1b1b1b"/><circle cx="-24" cy="2" r="4" fill="#d9d2c3"/>'+
+    '<circle cx="26" cy="2" r="9" fill="#1b1b1b"/><circle cx="26" cy="2" r="4" fill="#d9d2c3"/>'+
+  '</g>';
+}
+function vanSVG(w){ return '<svg viewBox="-48 -62 96 74" width="'+(w||40)+'" height="'+Math.round((w||40)*74/96)+'" aria-hidden="true">'+vanG(false)+'</svg>'; }
+
+/* emoji in a stitched park patch */
+function patch(e,col,size,opts){ opts=opts||{};
+  return h('span',{class:'patch'+(opts.locked?' locked':'')+(opts.cls?' '+opts.cls:''),style:'--pc:'+(col||PARK.pine)+';--ps:'+(size||56)+'px'},h('span',{class:'pe'},opts.locked?'🔒':e)); }
+
+/* poster landscape strip (used in banners) */
+function landscapeSVG(seed){ const s=seed||0;
+  const sunX=[220,80,250,160][s%4];
+  return '<svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" aria-hidden="true">'+
+    '<rect width="300" height="110" fill="#E7A35C"/>'+
+    '<circle cx="'+sunX+'" cy="40" r="20" fill="#F6D9A8"/>'+
+    '<polygon points="0,110 0,70 40,52 70,64 110,30 150,58 190,40 230,62 270,36 300,50 300,110" fill="#B8572B"/>'+
+    '<polygon points="0,110 0,88 50,66 95,92 150,70 210,94 255,74 300,90 300,110" fill="#8C3F1F"/>'+
+    '<polygon points="0,110 0,98 70,84 140,104 200,90 300,102 300,110" fill="#1F3D2B"/>'+
+    '<g fill="#1F3D2B"><polygon points="24,98 30,78 36,98"/><polygon points="34,100 41,74 48,100"/><polygon points="250,98 256,80 262,98"/><polygon points="262,100 268,84 274,100"/></g>'+
+  '</svg>'; }
+
+/* (page background contour lines live in theme.css) */
+const TOPO_BG_UNUSED="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23d8c7a6' stroke-width='1.2' opacity='.55'%3E%3Cpath d='M60 210c0-80 70-140 150-140s150 50 150 130-60 150-150 150S60 290 60 210z'/%3E%3Cpath d='M100 212c0-55 50-100 110-100s110 35 110 95-45 110-110 110-110-50-110-105z'/%3E%3Cpath d='M140 214c0-32 30-62 70-62s70 22 70 58-28 68-70 68-70-32-70-64z'/%3E%3Cpath d='M180 214c0-12 12-24 30-24s30 10 30 24-12 26-30 26-30-12-30-26z'/%3E%3Cpath d='M-40 40c40-30 90-20 120 10M340 400c30-40 80-50 120-30M-20 380c30-20 60-10 80 20'/%3E%3C/g%3E%3C/svg%3E\")";
+/* =========================================================
    Road Trip West – data (characters, vocabulary, maps, timeline, games)
    ========================================================= */
 const CH={
@@ -1336,7 +1584,7 @@ Schreibung der -ing-Form: make → mak<b>ing</b> · sit → si<b>tting</b> · tr
 
 const STATIONS=[
 /* ===================== 1 ===================== */
-{id:'s1',n:1,e:'🏞️',t:'Welcome to Cody',sub:'Reading',col:'#c4532f',short:'Cody',steps:[
+{id:'s1',n:1,e:'🏞️',t:'Welcome to Cody',sub:'Reading',col:'#B4532A',short:'Cody',steps:[
  {type:'story',title:'Arrival',scene:{e:'✈️ 🚙',t:'<b>Wednesday, November 23.</b> Tomorrow is Thanksgiving.'},lines:[
   {who:'nar',t:'You are spending a few months in New York as an exchange student from Germany. Your friends Nick and Laura have invited you to celebrate Thanksgiving with their Aunt Jane and Uncle Joe in Wyoming.'},
   {who:'laura',t:'We’re finally here! Look – that sign says <b>Welcome to Cody</b>!'},
@@ -1377,7 +1625,7 @@ const STATIONS=[
   {who:'nar',t:'Later that evening, Laura sits down with her diary …'}]}
 ]},
 /* ===================== 2 ===================== */
-{id:'s2',n:2,e:'📔',t:'Laura’s Diary',sub:'Grammar',col:'#7b5aa6',short:'Laura’s Diary',unlockNote:'🎮 <b>Bonus:</b> The <b>Grammar Rodeo</b> is now open in the Games section!',steps:[
+{id:'s2',n:2,e:'📔',t:'Laura’s Diary',sub:'Grammar',col:'#6B4E7A',short:'Laura’s Diary',unlockNote:'🎮 <b>Bonus:</b> The <b>Grammar Rodeo</b> is now open in the Games section!',steps:[
  {type:'story',title:'Dear Diary',lines:[
   {who:'laura',t:'I always keep a diary when I travel. Do you want to read today’s entry, {name}?'},
   {who:'you',t:'Sure! If you don’t mind …'},
@@ -1423,7 +1671,7 @@ const STATIONS=[
   {who:'joe',t:'That’s right. Tomorrow I’ll show you my map room, Nick. It might help you with your project.'}]}
 ]},
 /* ===================== 3 ===================== */
-{id:'s3',n:3,e:'🗺️',t:'Uncle Joe’s Map Room',sub:'Maps & speaking',col:'#e3a338',short:'Map Room',steps:[
+{id:'s3',n:3,e:'🗺️',t:'Uncle Joe’s Map Room',sub:'Maps & speaking',col:'#B97E22',short:'Map Room',steps:[
  {type:'story',title:'The map room',lines:[
   {who:'joe',t:'So, Nick, you’re working on a project for <b>National Native American [[Heritage|heritage]] Month</b>? Then have a look at these three maps.'},
   {who:'nick',t:'They all show Native American [[territory|territory]] – but at different times.'},
@@ -1447,7 +1695,7 @@ const STATIONS=[
   {who:'laura',t:'And Nick’s teacher sent a video about the first Europeans in America. Let’s watch it!'}]}
 ]},
 /* ===================== 4 ===================== */
-{id:'s4',n:4,e:'⏳',t:'The History Wall',sub:'Video, reading & timeline',col:'#3567a8',short:'History Wall',steps:[
+{id:'s4',n:4,e:'⏳',t:'The History Wall',sub:'Video, reading & timeline',col:'#355C7D',short:'History Wall',steps:[
  {type:'story',title:'The history wall',lines:[
   {who:'nick',t:'Uncle Joe, your hallway looks like a museum!'},
   {who:'joe',t:'That’s my history wall. But the event cards fell down when I was cleaning. Can you put them back in the right places?'},
@@ -1514,7 +1762,7 @@ const LAURA_MODEL=`<div class="ann">
 
 STATIONS.push(
 /* ===================== 5 ===================== */
-{id:'s5',n:5,e:'🏔️',t:'Wind River',sub:'Video & partner work',col:'#5f8a55',short:'Wind River',steps:[
+{id:'s5',n:5,e:'🏔️',t:'Wind River',sub:'Video & partner work',col:'#2C5A3F',short:'Wind River',steps:[
  {type:'story',title:'On the road again',scene:{e:'🚙 🏔️',t:'Friday morning. A 90-minute drive through snowy hills.'},lines:[
   {who:'joe',t:'The Wind River Reservation is home to two nations: the <b>Eastern Shoshone</b> and the <b>Northern Arapaho</b>.'},
   {who:'nick',t:'How do people there feel about their situation today?'},
@@ -1556,7 +1804,7 @@ STATIONS.push(
   {who:'jane',t:'Welcome back! Oh, {name} – your phone has been buzzing all afternoon!'}]}
 ]},
 /* ===================== 6 ===================== */
-{id:'s6',n:6,e:'✉️',t:'Email Home',sub:'Short email',col:'#1f7a80',short:'Email Home',steps:[
+{id:'s6',n:6,e:'✉️',t:'Email Home',sub:'Short email',col:'#22636A',short:'Email Home',steps:[
  {type:'story',title:'A message from home',lines:[
   {who:'phone',from:'📱 Lena (your best friend in Germany)',msgs:['Heyyy! How’s America?? 🇺🇸','You haven’t written for days!!! 😤','Send me an email and tell me EVERYTHING! 😍']},
   {who:'laura',t:'You should write back. A short email is enough – Lena will be happy!'}],
@@ -1581,7 +1829,7 @@ STATIONS.push(
   {who:'nick',t:'Hey {name}, look at this – I found two blog entries about Thanksgiving. Two teenagers with very different opinions!'}]}
 ]},
 /* ===================== 7 ===================== */
-{id:'s7',n:7,e:'🦃',t:'Two Views on Thanksgiving',sub:'Reading & partner work',col:'#a2401f',short:'Two Views',steps:[
+{id:'s7',n:7,e:'🦃',t:'Two Views on Thanksgiving',sub:'Reading & partner work',col:'#8C3B2A',short:'Two Views',steps:[
  {type:'story',title:'Thanksgiving Day',scene:{e:'🦃 🥧 🍂',t:'Thursday. The house smells of turkey and pumpkin pie.'},lines:[
   {who:'nick',t:'For my project I wanted to know how Native Americans feel about Thanksgiving. I found two blog entries.'},
   {who:'laura',t:'Let’s split them up: one of you reads the first one, the other one reads the second. Then you tell each other.'},
@@ -1610,7 +1858,7 @@ STATIONS.push(
   {who:'you',t:'Sure! Let’s go to the blog workshop!'}]}
 ]},
 /* ===================== 8 ===================== */
-{id:'s8',n:8,e:'✍️',t:'The Blog Workshop',sub:'Writing a blog entry',col:'#c99a1c',short:'Blog Workshop',steps:[
+{id:'s8',n:8,e:'✍️',t:'The Blog Workshop',sub:'Writing a blog entry',col:'#9A7424',short:'Blog Workshop',steps:[
  {type:'story',title:'The pinboard',lines:[
   {who:'nick',t:'Our history teacher has made a digital pinboard for National Native American Heritage Month. Every week, we post blog entries on a new topic.'},
   {who:'nick',t:'This week’s topic is: <b>“Celebrate Thanksgiving?”</b> 😬'},
@@ -1714,45 +1962,74 @@ STATIONS.push(
 const PAGES={};
 function go(page,...args){ NAV++; PAGES[page](...args); window.scrollTo(0,0); updateHud(); }
 
-function rankBox(){ const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100;
-  return h('div',{class:'rankbox'},h('span',{class:'re'},r.e),h('div',{class:'kicker'},'Your rank'),h('b',{},r.n),h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' miles'+(n?' · '+(n.m-S.miles)+' to “'+n.n+'”':' · top rank!')),
-    h('div',{class:'prog'},h('div',{style:'width:'+pct+'%'}))); }
+function rankBox(){ const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100; const lv=RANKS.indexOf(r)+1;
+  return h('div',{class:'rankbox'},patch(r.e,PARK.forest,52),h('div',{class:'rb-t'},h('div',{class:'kicker'},'Level '+lv+' · Rank'),h('b',{class:'disp'},r.n),
+    h('div',{class:'xp'},h('div',{style:'width:'+pct+'%'})),h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' mi'+(n?' · '+(n.m-S.miles)+' to '+n.n:' · top rank!')))); }
 
 /* ---------- home ---------- */
 const ROUTE_PTS=[[770,80],[590,80],[410,80],[230,80],[230,250],[410,250],[590,250],[770,250]];
+const ROAD_D='M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320';
+function sign(x,y,txt){ const w=Math.round(txt.length*8.6+22); return '<g><rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="24" rx="4" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="2"/>'+
+  '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" class="rt-sign">'+esc(txt.toUpperCase())+'</text></g>'; }
 function routeSVG(){ const ns='http://www.w3.org/2000/svg'; const cur=STATIONS.findIndex(s=>!stS(s.id).done);
-  let g='<path d="M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320" fill="none" stroke="#8d7a66" stroke-width="30" stroke-linecap="round"/>'+
-    '<path d="M940,70 C880,60 830,80 770,80 S650,70 590,80 S470,90 410,80 S290,70 230,80 S60,120 80,170 S150,250 230,250 S350,240 410,250 S530,260 590,250 S710,240 770,250 S880,270 930,320" fill="none" stroke="#fff6e0" stroke-width="3" stroke-dasharray="14 12"/>';
-  g+='<g><circle cx="940" cy="70" r="26" fill="#fff" stroke="#8d7a66" stroke-width="3"/><text x="940" y="80" text-anchor="middle" font-size="26">🗽</text><text x="940" y="124" text-anchor="middle" font-size="17" font-weight="700" fill="#5a4a3a">New York</text></g>';
-  g+='<g><circle cx="930" cy="320" r="26" fill="#fff" stroke="#8d7a66" stroke-width="3"/><text x="930" y="330" text-anchor="middle" font-size="26">🏁</text></g>';
-  STATIONS.forEach((s,i)=>{ const p=ROUTE_PTS[i]; const st=stS(s.id); const locked=!isUnlocked(i); const isCur=i===cur;
-    const fill=st.done?'#5f8a55':isCur?'#c4532f':locked?'#cfc3b0':'#e3a338';
-    g+='<g class="stop'+(locked?' locked':'')+'" data-i="'+i+'">'+(isCur?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="40" fill="none" stroke="#c4532f" stroke-width="3" opacity=".5"><animate attributeName="r" values="34;44;34" dur="1.6s" repeatCount="indefinite"/></circle>':'')+
-      '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="33" fill="'+fill+'" stroke="#fff" stroke-width="4"/>'+
-      '<text x="'+p[0]+'" y="'+(p[1]+11)+'" text-anchor="middle" font-size="30">'+(locked?'🔒':s.e)+'</text>'+
-      '<circle cx="'+(p[0]+26)+'" cy="'+(p[1]-24)+'" r="13" fill="#2a2420"/><text x="'+(p[0]+26)+'" y="'+(p[1]-19)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">'+(st.done?'✓':s.n)+'</text>'+
-      '<text x="'+p[0]+'" y="'+(p[1]+56)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#3d3026">'+esc(s.short)+'</text>'+
-      (st.done?'<text x="'+p[0]+'" y="'+(p[1]+76)+'" text-anchor="middle" font-size="15" fill="#e3a338">'+'★'.repeat(st.stars||1)+'</text>':'')+'</g>';
-    if(isCur) g+='<text class="van" x="'+(p[0]-58)+'" y="'+(p[1]-20)+'" font-size="34">🚐</text>'; });
+  let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9CF"/><stop offset="1" stop-color="#EBD7B2"/></linearGradient></defs>'+
+    '<rect width="1000" height="400" fill="url(#sky)"/>'+
+    '<circle cx="120" cy="40" r="26" fill="#F2C987"/>'+
+    '<polygon points="0,60 60,20 110,48 170,6 240,44 300,18 360,50 430,14 500,46 560,24 620,52 690,10 760,44 830,22 900,48 1000,16 1000,120 0,120" fill="#E3C79A" opacity=".7"/>'+
+    '<polygon points="300,200 330,150 400,150 420,200" fill="#D69A62" opacity=".75"/><polygon points="560,205 575,168 640,168 660,205" fill="#C98552" opacity=".7"/>'+
+    '<path d="M0,175 C120,150 160,205 300,188 S520,150 640,182 S860,205 1000,170" fill="none" stroke="#9cc3cf" stroke-width="9" stroke-linecap="round" opacity=".8"/>'+
+    '<polygon points="0,400 0,330 120,300 260,336 420,306 600,340 760,300 1000,338 1000,400" fill="#B9B98C" opacity=".55"/>';
+  const tree=(x,y,s)=>'<polygon points="'+x+','+(y-26*s)+' '+(x-9*s)+','+y+' '+(x+9*s)+','+y+'" fill="#2C5A3F"/>';
+  [[130,118,1],[146,124,.8],[480,150,.9],[495,156,.7],[690,140,1],[870,130,.8],[300,320,1],[316,326,.8],[680,318,.9],[110,360,1],[860,370,.9],[876,376,.7]].forEach(t=>g+=tree(t[0],t[1],t[2]));
+  g+='<path d="'+ROAD_D+'" fill="none" stroke="#F3EBDD" stroke-width="44" stroke-linecap="round"/>'+
+     '<path d="'+ROAD_D+'" fill="none" stroke="#4a4540" stroke-width="36" stroke-linecap="round"/>'+
+     '<path d="'+ROAD_D+'" fill="none" stroke="#E2A14A" stroke-width="3" stroke-dasharray="16 12"/>';
+  const end=(x,y,e,lbl)=>'<g><circle cx="'+x+'" cy="'+y+'" r="28" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="22" fill="#1F3D2B"/><text x="'+x+'" y="'+(y+9)+'" text-anchor="middle" font-size="24">'+e+'</text>'+(lbl?sign(x,y+34,lbl):'')+'</g>';
+  g+=end(940,70,'🗽','New York')+end(930,320,'🏁','');
+  STATIONS.forEach((s,i)=>{ const p=ROUTE_PTS[i],x=p[0],y=p[1]; const st=stS(s.id); const locked=!isUnlocked(i); const isCur=i===cur;
+    const col=locked?'#8a8273':s.col;
+    g+='<g class="stop'+(locked?' locked':'')+'" data-i="'+i+'">'+
+      (isCur?'<circle cx="'+x+'" cy="'+y+'" r="42" fill="none" stroke="#C8642A" stroke-width="4" opacity=".6"><animate attributeName="r" values="38;50;38" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="1.6s" repeatCount="indefinite"/></circle>':'')+
+      '<circle cx="'+x+'" cy="'+(y+4)+'" r="37" fill="rgba(0,0,0,.22)"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="37" fill="#F3EBDD" stroke="#1F3D2B" stroke-width="3"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="31" fill="'+col+'"/>'+
+      '<circle cx="'+x+'" cy="'+y+'" r="26" fill="none" stroke="#F3EBDD" stroke-width="2" stroke-dasharray="4 3" opacity=".75"/>'+
+      '<text x="'+x+'" y="'+(y+10)+'" text-anchor="middle" font-size="28"'+(locked?' opacity=".75"':'')+'>'+(locked?'🔒':s.e)+'</text>'+
+      '<rect x="'+(x+18)+'" y="'+(y-42)+'" width="26" height="22" rx="5" fill="'+(st.done?'#E2A14A':'#1F3D2B')+'" stroke="#F3EBDD" stroke-width="2"/>'+
+      '<text x="'+(x+31)+'" y="'+(y-25)+'" text-anchor="middle" class="rt-num"'+(st.done?' fill="#1F3D2B"':'')+'>'+(st.done?'✓':s.n)+'</text>'+
+      sign(x,y+42,s.short)+
+      (st.done?'<text x="'+x+'" y="'+(y+88)+'" text-anchor="middle" class="rt-stars">'+'★'.repeat(st.stars||1)+'<tspan fill="#c9b99c">'+'★'.repeat(3-(st.stars||1))+'</tspan></text>':'')+'</g>'; });
+  let vx,vy,flip;
+  if(cur<0){ vx=870; vy=300; flip=false; } else { const p=ROUTE_PTS[cur]; if(cur<4){ vx=p[0]+88; vy=p[1]+6; flip=true; } else { vx=p[0]-88; vy=p[1]+6; flip=false; } }
+  g+='<g transform="translate('+vx+','+vy+')"><g class="van">'+vanG(flip)+'</g></g>';
   const wrap=h('div',{html:'<svg class="route" viewBox="0 0 1000 400" xmlns="'+ns+'">'+g+'</svg>'});
   $$('.stop',wrap).forEach(el=>el.addEventListener('click',()=>{ const i=+el.dataset.i; if(isUnlocked(i)) openStation(STATIONS[i].id); else toast('🔒 Finish station '+i+' first!'); }));
   return wrap; }
+function statTile(lbl,val,max){ return h('div',{class:'stat'},h('b',{},String(val),h('span',{},' / '+max)),h('div',{},lbl)); }
 PAGES.home=()=>{ const app=$('#app'); app.innerHTML=''; const dn=doneCount(); const ni=STATIONS.findIndex(s=>!stS(s.id).done);
-  app.append(h('div',{class:'hero'},h('div',{},h('div',{class:'kicker'},'Road Trip West · Thanksgiving in Wyoming'),h('h1',{},'Hi '+(S.name||'traveller')+'! 👋'),
-    h('p',{style:'margin:0'},dn===8?'You have finished the whole trip – amazing! 🏆':dn+' of 8 stations done.')),rankBox()));
-  app.append(h('div',{class:'card routecard'},routeSVG()));
-  if(ni>=0){ const s=STATIONS[ni]; const st=stS(s.id);
-    app.append(h('div',{class:'card nextcard'},h('div',{class:'ne'},s.e),h('div',{class:'grow'},h('div',{class:'kicker'},'Next stop · Station '+s.n),h('h2',{style:'margin:0'},s.t),h('div',{class:'small'},s.sub)),
-      h('button',{class:'btn primary big pulse',onclick:()=>openStation(s.id)},st.max>0?'Continue ▶':'Let’s go ▶'))); }
-  else app.append(h('div',{class:'card nextcard'},h('div',{class:'ne'},'🏆'),h('div',{class:'grow'},h('h2',{style:'margin:0'},'Trip complete!'),h('div',{class:'small'},'Practise in the Word Catcher, beat your highscores or look at your Travel Journal.')),
-    h('button',{class:'btn primary big',onclick:showCertificate},'My certificate')));
+  const r=rankOf(S.miles),n=nextRank(S.miles); const pct=n?Math.round((S.miles-r.m)/(n.m-r.m)*100):100; const lv=RANKS.indexOf(r)+1;
+  const stars=STATIONS.reduce((a,s)=>a+(stS(s.id).stars||0),0);
+  app.append(h('div',{class:'player'},
+    h('div',{class:'pl-main'},patch(r.e,PARK.forest,78),h('div',{class:'grow'},h('div',{class:'kicker'},'Player · Level '+lv),h('h1',{class:'disp'},S.name||'Traveller'),
+      h('div',{class:'pl-rank'},r.n+(n?'  →  '+n.n:'')),h('div',{class:'xp big'},h('div',{style:'width:'+pct+'%'})),
+      h('div',{class:'small'},S.miles.toLocaleString('en-GB')+' miles'+(n?' · '+(n.m-S.miles)+' more to level '+(lv+1):' · top level reached!')))),
+    h('div',{class:'stats'},statTile('Stations',dn,8),statTile('Stars',stars,24),statTile('Badges',Object.keys(S.badges).length,BADGES.length),statTile('Words',caughtCount(),VOCAB.length))));
+  app.append(h('div',{class:'routecard'},h('div',{class:'signbar'},h('span',{},'Route map'),h('span',{class:'sb-r'},'New York → Cody, WY')),routeSVG()));
+  if(ni>=0){ const s=STATIONS[ni]; const st=stS(s.id); const prog=Math.round((st.max>0?st.max:0)/s.steps.length*100);
+    app.append(h('div',{class:'poster'},h('div',{class:'poster-art',html:landscapeSVG(ni)},patch(s.e,s.col,70)),
+      h('div',{class:'poster-body'},h('div',{class:'kicker'},'Next stop · Station '+s.n+' / 8'),h('h2',{class:'disp'},s.t),h('div',{class:'small'},s.sub+' · '+s.steps.length+' steps'),
+        st.max>0?h('div',{class:'xp',style:'max-width:260px;margin-top:8px'},h('div',{style:'width:'+prog+'%'})):null),
+      h('button',{class:'btn primary big pulse go',onclick:()=>openStation(s.id)},st.max>0?'Continue ▶':'Go ▶'))); }
+  else app.append(h('div',{class:'poster'},h('div',{class:'poster-art',html:landscapeSVG(1)},patch('🏆',PARK.rust,70)),h('div',{class:'poster-body'},h('div',{class:'kicker'},'Mission accomplished'),h('h2',{class:'disp'},'Trip complete!'),h('div',{class:'small'},'Practise in the Word Catcher, beat your highscores or look at your Travel Journal.')),
+    h('button',{class:'btn primary big go',onclick:showCertificate},'Certificate')));
   const grid=h('div',{class:'stgrid'});
-  STATIONS.forEach((s,i)=>{ const st=stS(s.id); const lk=!isUnlocked(i);
-    grid.append(h('button',{class:'stcard'+(lk?' locked':'')+(i===ni?' cur':''),onclick:()=>lk?toast('🔒 Finish station '+i+' first!'):openStation(s.id)},h('span',{class:'se'},lk?'🔒':s.e),
-      h('div',{},h('div',{class:'kicker'},'Station '+s.n+' · '+s.sub),h('b',{},s.t),h('div',{class:'small'},st.done?h('span',{class:'stars'},'★'.repeat(st.stars||1)+'☆'.repeat(3-(st.stars||1))):(i===ni?'▶ your next stop':lk?'locked':''))))); });
-  app.append(h('h3',{style:'margin-top:22px'},'🗺️ All stations'),grid);
-  app.append(h('div',{class:'row',style:'margin-top:18px'},h('button',{class:'btn ghost',onclick:()=>go('words')},'🧺 Word Catcher'),h('button',{class:'btn ghost',onclick:()=>go('games')},'🎮 Games & badges'),
-    h('button',{class:'btn ghost',onclick:()=>go('journal')},'📒 Travel Journal'),h('button',{class:'btn ghost',onclick:showHowTo},'❓ How it works')));
+  STATIONS.forEach((s,i)=>{ const st=stS(s.id); const lk=!isUnlocked(i); const sr=st.stars||0;
+    grid.append(h('button',{class:'stcard'+(lk?' locked':'')+(i===ni?' cur':'')+(st.done?' done':''),onclick:()=>lk?toast('🔒 Finish station '+i+' first!'):openStation(s.id)},patch(s.e,s.col,50,{locked:lk}),
+      h('div',{class:'grow'},h('div',{class:'kicker'},'Station '+s.n),h('b',{},s.t),h('div',{class:'stc-sub'},s.sub),
+        h('div',{class:'stc-f'},st.done?h('span',{class:'stars'},'★'.repeat(sr),h('span',{class:'off'},'★'.repeat(3-sr))):(i===ni?h('span',{class:'nowtag'},'▶ Next stop'):lk?h('span',{class:'small'},'Locked'):''))))); });
+  app.append(h('h3',{class:'sect'},'All stations'),grid);
+  app.append(h('div',{class:'quick'},h('button',{class:'qbtn',onclick:()=>go('words')},patch('🧺',PARK.pine,40),h('b',{},'Word Catcher')),h('button',{class:'qbtn',onclick:()=>go('games')},patch('🎮',PARK.rust,40),h('b',{},'Games & badges')),
+    h('button',{class:'qbtn',onclick:()=>go('journal')},patch('📒',PARK.ochre,40),h('b',{},'Travel Journal')),h('button',{class:'qbtn',onclick:showHowTo},patch('❓',PARK.forest,40),h('b',{},'How it works'))));
 };
 
 /* ---------- journal ---------- */
@@ -1924,7 +2201,7 @@ function showCertificate(){ const stars=STATIONS.reduce((a,s)=>a+(stS(s.id).star
 function welcome(){ const app=$('#app'); app.innerHTML=''; const inp=h('input',{placeholder:'Your first name',autocomplete:'off',autocorrect:'off',maxlength:30});
   const btn=h('button',{class:'btn primary big'},'Let’s go! 🚐'); const start=()=>{ const n=inp.value.trim(); if(!n){ shake(inp); inp.focus(); return; } S.name=n; S.seenIntro=true; save(); go('home'); setTimeout(showHowTo,400); };
   btn.onclick=start; inp.addEventListener('keydown',e=>{ if(e.key==='Enter') start(); });
-  app.append(h('div',{class:'card welcome'},h('div',{class:'wbig'},'🚐'),h('div',{class:'kicker'},'Unit: Wyoming'),h('h1',{},'Road Trip West'),h('h3',{style:'color:var(--muted);font-weight:600'},'Thanksgiving in Wyoming'),
+  app.append(h('div',{class:'card welcome'},h('div',{class:'wbig',html:vanSVG(96)}),h('div',{class:'kicker'},'Unit: Wyoming'),h('h1',{},'Road Trip West'),h('h3',{style:'color:var(--muted);font-weight:600'},'Thanksgiving in Wyoming'),
     h('p',{},'Join Nick and Laura on a trip to Cody, Wyoming. Discover the history of the West, meet Native American voices, learn a new tense – and write a blog entry for the class pinboard.'),
     h('p',{},h('b',{},'What’s your first name?')),inp,h('br'),btn)); }
 
